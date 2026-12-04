@@ -1,0 +1,473 @@
+/* =====================================================================
+   Vintage Fade Barber — Admin / Receptionist / Barber "Luxe" theme
+   - Chỉ chỉnh MÀU SẮC, BÓNG ĐỔ, BO GÓC, CHỮ (không đụng layout/vị trí)
+     nên dùng chung được cho cả 3 layout quản trị.
+   - Gắn qua class `vf-admin-theme` trên <body> (xem lib/adminTheme.ts),
+     nhờ đó phủ được cả Modal / Dropdown / Drawer của Ant Design (portal).
+   ===================================================================== */
+
+.vf-admin-theme {
+  --vf-ink: #0f131b;
+  --vf-ink-2: #161b26;
+  --vf-ink-3: #1d2331;
+  --vf-gold: #c8a15f;
+  --vf-gold-soft: #e6c98e;
+  --vf-gold-deep: #8a6a2f;
+  --vf-paper: #f4f2ee;
+  --vf-card-border: rgba(20, 24, 34, 0.07);
+  --vf-text: #1b2130;
+  --vf-text-soft: #667085;
+  --vf-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 14px -6px rgba(16, 24, 40, 0.1);
+  --vf-shadow-md: 0 2px 4px rgba(16, 24, 40, 0.04), 0 18px 40px -18px rgba(16, 24, 40, 0.22);
+  --vf-radius: 16px;
+}
+
+/* ---------- Nền trang ---------- */
+.vf-admin-theme .page-wrapper {
+  background: var(--vf-paper) !important;
+  color: var(--vf-text);
+}
+.vf-admin-theme .page-wrapper .body-wrapper,
+.vf-admin-theme .page-wrapper .body-wrapper[style] {
+  background:
+    radial-gradient(900px 420px at 88% -8%, rgba(200, 161, 95, 0.14), transparent 62%),
+    radial-gradient(700px 360px at -5% 105%, rgba(15, 19, 27, 0.05), transparent 60%),
+    var(--vf-paper) !important;
+}
+
+/* ---------- Sidebar tối sang trọng ---------- */
+.vf-admin-theme .page-wrapper .left-sidebar {
+  background:
+    radial-gradient(420px 220px at 0% 0%, rgba(200, 161, 95, 0.16), transparent 70%),
+    linear-gradient(180deg, var(--vf-ink-2) 0%, var(--vf-ink) 100%) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.04) !important;
+  box-shadow: 8px 0 32px -18px rgba(8, 10, 16, 0.55);
+}
+.vf-admin-theme .page-wrapper .left-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+.vf-admin-theme .page-wrapper .left-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+}
+
+.vf-admin-theme .page-wrapper .brand-logo {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+  position: relative;
+}
+.vf-admin-theme .page-wrapper .brand-logo::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(200, 161, 95, 0), rgba(200, 161, 95, 0.55), rgba(200, 161, 95, 0));
+}
+.vf-admin-theme .page-wrapper .brand-logo .ti-scissors {
+  color: var(--vf-gold-soft) !important;
+  filter: drop-shadow(0 2px 8px rgba(200, 161, 95, 0.45));
+}
+.vf-admin-theme .page-wrapper .brand-logo span[style] {
+  background: linear-gradient(135deg, #f7e3b4 0%, #c8a15f 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.vf-admin-theme .page-wrapper .brand-logo .close-btn,
+.vf-admin-theme .page-wrapper .brand-logo .close-btn i {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.vf-admin-theme .page-wrapper .sidebar-nav {
+  padding: 18px 14px !important;
+}
+.vf-admin-theme .page-wrapper .sidebar-item {
+  margin: 3px 0 !important;
+}
+.vf-admin-theme .page-wrapper .sidebar-link {
+  color: rgba(255, 255, 255, 0.62) !important;
+  border-radius: 12px !important;
+  padding: 11px 16px !important;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+.vf-admin-theme .page-wrapper .sidebar-link i {
+  color: rgba(255, 255, 255, 0.5) !important;
+  transition: color 0.22s ease, transform 0.22s ease;
+}
+.vf-admin-theme .page-wrapper .sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: #fff !important;
+  transform: translateX(2px);
+}
+.vf-admin-theme .page-wrapper .sidebar-link:hover i {
+  color: var(--vf-gold-soft) !important;
+}
+.vf-admin-theme .page-wrapper .sidebar-link.active {
+  background: linear-gradient(90deg, rgba(200, 161, 95, 0.26), rgba(200, 161, 95, 0.05)) !important;
+  color: #f6dfae !important;
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--vf-gold), 0 8px 22px -14px rgba(200, 161, 95, 0.6);
+}
+.vf-admin-theme .page-wrapper .sidebar-link.active i {
+  color: var(--vf-gold-soft) !important;
+}
+
+/* ---------- Header kính mờ ---------- */
+.vf-admin-theme .page-wrapper .app-header {
+  background: rgba(255, 255, 255, 0.78) !important;
+  -webkit-backdrop-filter: saturate(160%) blur(16px);
+  backdrop-filter: saturate(160%) blur(16px);
+  border-bottom: 1px solid rgba(20, 24, 34, 0.06) !important;
+  box-shadow: 0 10px 30px -22px rgba(16, 24, 40, 0.35);
+}
+.vf-admin-theme .page-wrapper .app-header .nav-link {
+  color: #4a5468 !important;
+  border-radius: 12px !important;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.vf-admin-theme .page-wrapper .app-header .nav-link:hover {
+  background: rgba(200, 161, 95, 0.14) !important;
+  color: var(--vf-gold-deep) !important;
+}
+.vf-admin-theme .page-wrapper .app-header .rounded-circle {
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px rgba(200, 161, 95, 0.55), 0 6px 14px -6px rgba(16, 24, 40, 0.4);
+}
+.vf-admin-theme .page-wrapper .app-header .notification {
+  box-shadow: 0 0 0 2px #fff;
+}
+
+/* ---------- Tiêu đề trang ---------- */
+.vf-admin-theme .page-wrapper .container-fluid h2,
+.vf-admin-theme .page-wrapper .container-fluid h3.fw-semibold,
+.vf-admin-theme .page-wrapper .container-fluid h4.fw-semibold {
+  color: var(--vf-ink);
+  letter-spacing: -0.02em;
+}
+.vf-admin-theme .page-wrapper .container-fluid h2.fw-semibold {
+  position: relative;
+  padding-left: 14px;
+}
+.vf-admin-theme .page-wrapper .container-fluid h2.fw-semibold::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 15%;
+  bottom: 15%;
+  width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--vf-gold-soft), var(--vf-gold));
+}
+.vf-admin-theme .page-wrapper .text-muted {
+  color: var(--vf-text-soft) !important;
+}
+
+/* ---------- Card ---------- */
+.vf-admin-theme .page-wrapper .card {
+  background: #fff !important;
+  border: 1px solid var(--vf-card-border) !important;
+  border-radius: var(--vf-radius) !important;
+  box-shadow: var(--vf-shadow-sm) !important;
+  transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+.vf-admin-theme .page-wrapper .card:hover {
+  box-shadow: var(--vf-shadow-md) !important;
+  border-color: rgba(200, 161, 95, 0.28) !important;
+}
+.vf-admin-theme .page-wrapper .row > [class*="col-"] > .card:hover {
+  transform: translateY(-2px);
+}
+.vf-admin-theme .page-wrapper .card-title {
+  color: var(--vf-ink) !important;
+  letter-spacing: -0.01em;
+}
+.vf-admin-theme .page-wrapper .card .btn-square.rounded-circle {
+  border-radius: 16px !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6), 0 8px 18px -10px currentColor;
+}
+.vf-admin-theme .page-wrapper .card h4.fw-bold {
+  color: var(--vf-ink);
+}
+
+/* ---------- Ant Design: bảng ---------- */
+.vf-admin-theme .ant-table-wrapper .ant-table-container {
+  border-radius: 14px;
+  overflow: hidden;
+}
+.vf-admin-theme .page-wrapper .ant-table-thead > tr > th,
+.vf-admin-theme .ant-table-wrapper .ant-table-thead > tr > th {
+  background: #faf7f1 !important;
+  color: #7a6f57 !important;
+  font-weight: 700 !important;
+  font-size: 11.5px !important;
+  letter-spacing: 0.07em !important;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(200, 161, 95, 0.28) !important;
+}
+.vf-admin-theme .page-wrapper .ant-table-tbody > tr > td {
+  border-bottom: 1px solid rgba(20, 24, 34, 0.05) !important;
+  color: var(--vf-text) !important;
+}
+.vf-admin-theme .page-wrapper .ant-table-tbody > tr:hover > td,
+.vf-admin-theme .ant-table-wrapper .ant-table-tbody > tr.ant-table-row:hover > td {
+  background: #fcf9f3 !important;
+}
+.vf-admin-theme .ant-table-wrapper .ant-table-tbody > tr.ant-table-row-selected > td {
+  background: rgba(200, 161, 95, 0.12) !important;
+}
+
+/* Bảng Bootstrap */
+.vf-admin-theme .page-wrapper .table > thead {
+  background: #faf7f1 !important;
+  color: #7a6f57 !important;
+}
+.vf-admin-theme .page-wrapper .table > thead > tr > th {
+  border-bottom: 1px solid rgba(200, 161, 95, 0.28) !important;
+}
+.vf-admin-theme .page-wrapper .table > tbody > tr:hover > td {
+  background: #fcf9f3 !important;
+}
+
+/* ---------- Ant Design: nút ---------- */
+.vf-admin-theme .ant-btn {
+  border-radius: 10px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+.vf-admin-theme .ant-btn-primary:not(.ant-btn-dangerous):not(:disabled) {
+  background: linear-gradient(135deg, #e0bd7c 0%, #c8a15f 55%, #b58a44 100%) !important;
+  border: none !important;
+  color: #1a1408 !important;
+  font-weight: 600;
+  box-shadow: 0 8px 20px -10px rgba(184, 138, 68, 0.75) !important;
+}
+.vf-admin-theme .ant-btn-primary:not(.ant-btn-dangerous):not(:disabled):hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -10px rgba(184, 138, 68, 0.85) !important;
+}
+.vf-admin-theme .ant-btn-default:not(:disabled):not(.ant-btn-dangerous):hover,
+.vf-admin-theme .ant-btn-default:not(:disabled):not(.ant-btn-dangerous):focus-visible {
+  color: var(--vf-gold-deep) !important;
+  border-color: var(--vf-gold) !important;
+  background: rgba(200, 161, 95, 0.07) !important;
+}
+.vf-admin-theme .ant-btn-link {
+  color: var(--vf-gold-deep);
+}
+.vf-admin-theme .ant-btn-link:hover {
+  color: var(--vf-gold) !important;
+}
+
+/* Nút Bootstrap */
+.vf-admin-theme .page-wrapper .btn {
+  border-radius: 10px;
+  font-weight: 500;
+}
+.vf-admin-theme .page-wrapper .btn-primary {
+  background: linear-gradient(135deg, #e0bd7c 0%, #c8a15f 55%, #b58a44 100%) !important;
+  border: none !important;
+  color: #1a1408 !important;
+  font-weight: 600;
+  box-shadow: 0 8px 20px -10px rgba(184, 138, 68, 0.75);
+}
+.vf-admin-theme .page-wrapper .btn-outline-primary {
+  color: var(--vf-gold-deep) !important;
+  border-color: rgba(200, 161, 95, 0.7) !important;
+  background: #fff;
+}
+.vf-admin-theme .page-wrapper .btn-outline-primary:hover,
+.vf-admin-theme .page-wrapper .btn-outline-primary:focus {
+  background: linear-gradient(135deg, #e0bd7c, #c8a15f) !important;
+  border-color: transparent !important;
+  color: #1a1408 !important;
+}
+
+/* ---------- Ant Design: ô nhập, chọn, ngày ---------- */
+.vf-admin-theme .ant-input,
+.vf-admin-theme .ant-input-affix-wrapper,
+.vf-admin-theme .ant-input-number,
+.vf-admin-theme .ant-picker,
+.vf-admin-theme .ant-select .ant-select-selector {
+  border-radius: 10px !important;
+}
+.vf-admin-theme .ant-input:hover,
+.vf-admin-theme .ant-input-affix-wrapper:hover,
+.vf-admin-theme .ant-input-number:hover,
+.vf-admin-theme .ant-picker:hover,
+.vf-admin-theme .ant-select:not(.ant-select-disabled):hover .ant-select-selector {
+  border-color: var(--vf-gold) !important;
+}
+.vf-admin-theme .ant-input:focus,
+.vf-admin-theme .ant-input-focused,
+.vf-admin-theme .ant-input-affix-wrapper-focused,
+.vf-admin-theme .ant-input-number-focused,
+.vf-admin-theme .ant-picker-focused,
+.vf-admin-theme .ant-select-focused .ant-select-selector {
+  border-color: var(--vf-gold) !important;
+  box-shadow: 0 0 0 3px rgba(200, 161, 95, 0.2) !important;
+}
+.vf-admin-theme .ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+  background: rgba(200, 161, 95, 0.16) !important;
+  color: var(--vf-gold-deep);
+  font-weight: 600;
+}
+
+/* ---------- Ant Design: tag, tab, phân trang, switch ---------- */
+.vf-admin-theme .ant-tag {
+  border-radius: 999px !important;
+  padding: 1px 11px !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  border-width: 1px;
+}
+.vf-admin-theme .ant-tabs .ant-tabs-ink-bar {
+  background: linear-gradient(90deg, var(--vf-gold-soft), var(--vf-gold)) !important;
+  height: 3px !important;
+  border-radius: 3px;
+}
+.vf-admin-theme .ant-tabs .ant-tabs-tab:hover,
+.vf-admin-theme .ant-tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: var(--vf-gold-deep) !important;
+}
+.vf-admin-theme .ant-pagination .ant-pagination-item {
+  border-radius: 10px;
+}
+.vf-admin-theme .ant-pagination .ant-pagination-item-active {
+  border-color: var(--vf-gold) !important;
+  background: rgba(200, 161, 95, 0.12) !important;
+}
+.vf-admin-theme .ant-pagination .ant-pagination-item-active a {
+  color: var(--vf-gold-deep) !important;
+  font-weight: 700;
+}
+.vf-admin-theme .ant-pagination .ant-pagination-item:hover {
+  border-color: var(--vf-gold);
+}
+.vf-admin-theme .ant-switch.ant-switch-checked {
+  background: var(--vf-gold) !important;
+}
+.vf-admin-theme .ant-checkbox-checked .ant-checkbox-inner,
+.vf-admin-theme .ant-radio-checked .ant-radio-inner {
+  background-color: var(--vf-gold) !important;
+  border-color: var(--vf-gold) !important;
+}
+.vf-admin-theme .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled) {
+  background: rgba(200, 161, 95, 0.14) !important;
+  border-color: var(--vf-gold) !important;
+  color: var(--vf-gold-deep) !important;
+}
+.vf-admin-theme .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled)::before {
+  background-color: var(--vf-gold) !important;
+}
+
+/* ---------- Modal / Drawer / Dropdown / Popconfirm ---------- */
+.vf-admin-theme .ant-modal .ant-modal-content {
+  border-radius: 20px !important;
+  padding: 22px 24px !important;
+  box-shadow: 0 30px 80px -24px rgba(8, 10, 16, 0.5) !important;
+  border: 1px solid rgba(200, 161, 95, 0.18);
+}
+.vf-admin-theme .ant-modal .ant-modal-header {
+  border-bottom: 1px solid rgba(20, 24, 34, 0.06);
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+.vf-admin-theme .ant-modal .ant-modal-title {
+  font-weight: 700 !important;
+  color: var(--vf-ink) !important;
+  letter-spacing: -0.01em;
+}
+.vf-admin-theme .ant-modal-mask,
+.vf-admin-theme .ant-drawer-mask {
+  background: rgba(10, 12, 18, 0.55) !important;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.vf-admin-theme .ant-drawer .ant-drawer-content {
+  border-radius: 20px 0 0 20px;
+}
+.vf-admin-theme .ant-dropdown .ant-dropdown-menu,
+.vf-admin-theme .ant-select-dropdown,
+.vf-admin-theme .ant-popover .ant-popover-inner {
+  border-radius: 14px !important;
+  box-shadow: 0 18px 44px -16px rgba(16, 24, 40, 0.35) !important;
+  border: 1px solid rgba(20, 24, 34, 0.06);
+}
+.vf-admin-theme .ant-dropdown-menu-item:hover,
+.vf-admin-theme .ant-dropdown-menu-item-active {
+  background: rgba(200, 161, 95, 0.12) !important;
+}
+.vf-admin-theme .ant-descriptions-bordered .ant-descriptions-item-label {
+  background: #faf7f1 !important;
+  color: #7a6f57;
+  font-weight: 600;
+}
+.vf-admin-theme .ant-alert {
+  border-radius: 12px;
+}
+.vf-admin-theme .ant-message .ant-message-notice-content {
+  border-radius: 12px !important;
+  box-shadow: 0 14px 34px -14px rgba(16, 24, 40, 0.4) !important;
+}
+
+/* ---------- Footer ---------- */
+.vf-admin-theme .page-wrapper .page-footer {
+  background: transparent !important;
+  border-top: 1px solid rgba(200, 161, 95, 0.22) !important;
+}
+.vf-admin-theme .page-wrapper .page-footer-brand i {
+  color: var(--vf-gold) !important;
+}
+.vf-admin-theme .page-wrapper .page-footer-shop {
+  background: linear-gradient(135deg, #d9b36a 0%, #8a6a2f 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* ---------- Nút đổi ngôn ngữ (nền sáng) ---------- */
+.vf-admin-theme .vf-lang-switch.is-light .vf-lang-btn.is-active {
+  border-color: var(--vf-gold) !important;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 0 12px rgba(200, 161, 95, 0.5) !important;
+}
+
+/* ---------- Thanh cuộn ---------- */
+.vf-admin-theme ::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+.vf-admin-theme ::-webkit-scrollbar-thumb {
+  background: rgba(120, 108, 80, 0.28);
+  border-radius: 9px;
+}
+.vf-admin-theme ::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 161, 95, 0.6);
+}
+
+/* ---------- Hiệu ứng xuất hiện nhẹ cho nội dung trang ---------- */
+@keyframes vfAdminRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.vf-admin-theme .page-wrapper .container-fluid > * {
+  animation: vfAdminRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vf-admin-theme .page-wrapper .container-fluid > *,
+  .vf-admin-theme .page-wrapper .card,
+  .vf-admin-theme .page-wrapper .sidebar-link {
+    animation: none !important;
+    transition: none !important;
+  }
+}

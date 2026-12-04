@@ -1,0 +1,3503 @@
+/* ==========================================================================
+   VINTAGE FADE BARBER — CUSTOMER CINEMATIC MOTION & SMOOTH SCROLL
+   (Chỉ áp dụng bên giao diện Khách hàng, không ảnh hưởng Admin/Barber)
+   ========================================================================== */
+
+/* 1. Thanh tiến độ cuộn vàng đồng siêu mảnh trên đỉnh màn hình */
+.vf-scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 9999;
+  pointer-events: none;
+  background: transparent;
+}
+
+.vf-scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #91765a 0%, #e5c69b 50%, #c8a97e 100%);
+  box-shadow: 0 0 10px rgba(200, 169, 126, 0.7);
+  will-change: transform;
+}
+
+/* 2. Hiệu ứng Scroll Reveal mượt mà 60fps */
+.vf-reveal {
+  opacity: 0;
+  transform: translate3d(0, 38px, 0);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.vf-reveal.vf-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.vf-reveal-img {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.96);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.vf-reveal-img.vf-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Hover zoom ảnh mượt kiểu editorial trên trang khách hàng */
+.customer-motion-scope .barber-services .item img,
+.customer-motion-scope .about img:not(.about-signature),
+.customer-motion-scope .news .item img {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+}
+
+.customer-motion-scope .barber-services .item:hover img,
+.customer-motion-scope .news .item:hover img {
+  transform: scale(1.07);
+}
+
+/* 3. Cinematic Hero Banner (Ken Burns + GPU Scroll Parallax) */
+.vf-hero {
+  position: relative;
+  height: 100vh;
+  min-height: 620px;
+  width: 100%;
+  overflow: hidden;
+  background-color: #120f0c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vf-hero-bg-layer {
+  position: absolute;
+  inset: -12% 0;
+  width: 100%;
+  height: 124%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.vf-hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+.vf-hero-slide.is-active {
+  opacity: 1;
+  animation: vf-ken-burns 9s ease-out forwards;
+}
+
+@keyframes vf-ken-burns {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.13) translate3d(-1.4%, -1%, 0);
+  }
+}
+
+.vf-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      circle at 50% 45%,
+      rgba(18, 15, 12, 0.35) 0%,
+      rgba(14, 11, 9, 0.72) 100%
+    ),
+    linear-gradient(180deg, rgba(14, 11, 9, 0.55) 0%, rgba(14, 11, 9, 0.15) 40%, rgba(14, 11, 9, 0.82) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.vf-hero-content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  max-width: 860px;
+  padding: 0 24px;
+  will-change: transform, opacity;
+}
+
+.vf-hero-subtitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #e2c598;
+  margin-bottom: 18px;
+  animation: vf-fade-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.vf-hero-subtitle::before,
+.vf-hero-subtitle::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: rgba(226, 197, 152, 0.75);
+}
+
+.vf-hero-title {
+  color: #ffffff;
+  font-size: clamp(32px, 5vw, 62px);
+  line-height: 1.18;
+  font-weight: 700;
+  margin: 0 0 20px;
+  text-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  animation: vf-fade-up 0.95s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.vf-hero-info {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 16px;
+  letter-spacing: 1px;
+  margin: 0 0 32px;
+  font-weight: 400;
+  animation: vf-fade-up 1.05s 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.vf-hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  animation: vf-fade-up 1.1s 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.vf-hero-actions .hero-booking-btn,
+.vf-sticky-inner .hero-booking-btn {
+  margin-top: 0 !important;
+  height: 56px;
+  padding: 0 34px !important;
+  font-size: 15px !important;
+  gap: 12px;
+  line-height: 1;
+}
+
+.vf-hero-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding: 0 32px;
+  border-radius: 60px;
+  border: 1.5px solid rgba(226, 197, 152, 0.6);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.08);
+  transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  line-height: 1;
+}
+
+.vf-hero-secondary-btn:hover {
+  color: #ffffff;
+  background: rgba(200, 169, 126, 0.24);
+  border-color: #e2c598;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+@keyframes vf-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.vf-hero-dots {
+  position: absolute;
+  bottom: 86px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vf-hero-dot {
+  width: 34px;
+  height: 4px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+  transition: width 0.35s ease, background 0.35s ease;
+}
+
+.vf-hero-dot.is-active {
+  width: 58px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.vf-hero-dot.is-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #c8a97e, #f0d7b1);
+  transform-origin: left;
+  animation: vf-dot-fill 6.5s linear forwards;
+}
+
+@keyframes vf-dot-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Scroll cue ở đáy Hero */
+.vf-scroll-cue {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+}
+
+.vf-scroll-cue-line {
+  width: 1px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.vf-scroll-cue-line::after {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #e2c598;
+  animation: vf-scroll-drop 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes vf-scroll-drop {
+  0% {
+    top: -100%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+/* 4. Apple-Style Sticky Scroll Storytelling Showcase */
+.vf-sticky-track {
+  position: relative;
+  height: 300vh;
+  background: #120f0c;
+}
+
+.vf-sticky-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.vf-sticky-bg-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.vf-sticky-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.1);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.vf-sticky-bg-img.is-active {
+  opacity: 1;
+}
+
+.vf-sticky-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(16, 12, 9, 0.88) 0%,
+    rgba(16, 12, 9, 0.58) 52%,
+    rgba(16, 12, 9, 0.32) 100%
+  );
+  z-index: 2;
+}
+
+.vf-sticky-inner {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.vf-sticky-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(200, 169, 126, 0.16);
+  border: 1px solid rgba(200, 169, 126, 0.45);
+  color: #e6cba2;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  backdrop-filter: blur(8px);
+}
+
+.vf-sticky-title {
+  color: #ffffff;
+  font-size: clamp(28px, 3.8vw, 48px);
+  line-height: 1.2;
+  font-weight: 700;
+  margin: 0 0 18px;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.vf-sticky-desc {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 540px;
+  margin: 0 0 28px;
+}
+
+.vf-sticky-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: rgba(18, 14, 11, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 18px;
+  backdrop-filter: blur(14px);
+}
+
+.vf-sticky-chapter-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.62);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.vf-sticky-chapter-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.vf-sticky-chapter-btn.is-active {
+  color: #ffffff;
+  background: rgba(200, 169, 126, 0.18);
+  border-color: rgba(200, 169, 126, 0.5);
+}
+
+.vf-sticky-chapter-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: #c8a97e;
+  letter-spacing: 1px;
+  min-width: 24px;
+}
+
+.vf-sticky-rail {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.vf-sticky-rail-bar {
+  width: 140px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.vf-sticky-rail-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #91765a, #f0d7b1);
+  transform-origin: left;
+  will-change: transform;
+}
+
+@media (max-width: 991px) {
+  .vf-sticky-track {
+    height: 240vh;
+  }
+  .vf-sticky-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .vf-sticky-chapters {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 10px;
+  }
+  .vf-sticky-chapter-btn {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vf-reveal,
+  .vf-reveal-img {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .vf-hero-slide.is-active {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   5. FULL-PAGE 3D WEBGL SCROLL EXPERIENCE (XUYÊN SUỐT 100% TRANG CHỦ)
+   ========================================================================== */
+.customer-motion-scope .footer {
+  position: relative;
+  z-index: 10;
+}
+
+.vf-fp-root {
+  position: relative;
+  width: 100%;
+  background: #160f09;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Sân khấu WebGL cố định toàn màn hình phía sau mọi section */
+.vf-fp-canvas-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 60% 42%, #2a1c11 0%, #160f09 72%);
+}
+
+.vf-3d-canvas-host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.vf-3d-canvas-host canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.vf-3d-fallback-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.4;
+}
+
+.vf-3d-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 52% 46%, rgba(22, 15, 9, 0) 44%, rgba(15, 10, 6, 0.56) 100%),
+    linear-gradient(180deg, rgba(16, 11, 7, 0.58) 0%, rgba(16, 11, 7, 0.04) 22%, rgba(16, 11, 7, 0.06) 80%, rgba(16, 11, 7, 0.65) 100%);
+}
+
+.vf-fp-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.vf-fp-section {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 112px 0 92px;
+}
+
+.vf-fp-hero {
+  padding-top: 96px;
+  padding-bottom: 84px;
+}
+
+.vf-fp-finale {
+  padding-bottom: 120px;
+}
+
+/* Sân khấu Sticky giữ nhịp chậm & đồng bộ 1:1 cho 5 mục kể chuyện 3D */
+.vf-fp-service-track {
+  position: relative;
+  min-height: 205vh;
+  width: 100%;
+}
+
+.vf-fp-ai-track {
+  position: relative;
+  min-height: 185vh;
+  width: 100%;
+}
+
+.vf-fp-pricing-track {
+  position: relative;
+  min-height: 205vh;
+  width: 100%;
+}
+
+.vf-fp-masters-track {
+  position: relative;
+  min-height: 190vh;
+  width: 100%;
+}
+
+.vf-fp-finale-track {
+  position: relative;
+  min-height: 215vh;
+  width: 100%;
+}
+
+.vf-fp-sticky-frame {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 96px 0 72px;
+}
+
+/* Các bảng lật dựng thẳng đứng từ mép sàn dưới lên khi anh Barber đi qua */
+.vf-fp-hinge-card {
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+  transition: border-color 0.25s ease, background 0.3s ease;
+}
+
+.vf-fp-container {
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 36px;
+  display: flex;
+  flex-direction: column;
+}
+
+.vf-fp-align-left {
+  align-items: flex-start;
+}
+
+.vf-fp-align-right {
+  align-items: flex-end;
+}
+
+/* Chuyển động xuất hiện chiều sâu 3D khi cuộn từng phần */
+.vf-fp-anim {
+  opacity: 0;
+  transform: perspective(1100px) translate3d(0, 42px, -24px) rotateX(5deg);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.vf-fp-anim.is-inview {
+  opacity: 1;
+  transform: perspective(1100px) translate3d(0, 0, 0) rotateX(0deg);
+}
+
+/* Editorial mở thoáng không viền hộp */
+.vf-3d-editorial {
+  width: 100%;
+  max-width: 580px;
+  padding: 8px 0;
+}
+
+.vf-3d-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(226, 197, 152, 0.9);
+  margin-bottom: 18px;
+}
+
+.vf-3d-eyebrow-bar {
+  display: inline-block;
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, #dfc08f, rgba(223, 192, 143, 0.25));
+}
+
+.vf-3d-display-title {
+  font-family: "Playfair Display", Georgia, serif;
+  color: #ffffff;
+  font-size: clamp(36px, 4.3vw, 58px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin: 0 0 20px;
+  text-shadow: 0 12px 34px rgba(0, 0, 0, 0.62);
+}
+
+.vf-3d-display-sub {
+  font-size: clamp(32px, 3.8vw, 52px);
+}
+
+.vf-3d-title-accent {
+  color: #dfc08f;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.vf-3d-lead {
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.78;
+  max-width: 460px;
+  margin: 0 0 28px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.72);
+}
+
+.vf-3d-actions {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+
+.vf-3d-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 50px;
+  padding: 0 28px;
+  border: 1px solid #d4b27e;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #d7b682 0%, #b38e5c 100%);
+  color: #120d09 !important;
+  text-decoration: none;
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease, box-shadow 0.28s ease;
+}
+
+.vf-3d-primary-btn:hover {
+  color: #120d09 !important;
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(200, 169, 126, 0.28);
+}
+
+.vf-3d-primary-btn i {
+  font-size: 12px;
+  transition: transform 0.28s ease;
+}
+
+.vf-3d-primary-btn:hover i {
+  transform: translateX(4px);
+}
+
+.vf-3d-ghost-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  color: rgba(255, 255, 255, 0.88) !important;
+  text-decoration: none;
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.vf-3d-ghost-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: rgba(223, 192, 143, 0.55);
+  transition: background 0.25s ease;
+}
+
+.vf-3d-ghost-link:hover {
+  color: #dfc08f !important;
+}
+
+.vf-3d-ghost-link:hover::after {
+  background: #dfc08f;
+}
+
+.vf-3d-ghost-link i {
+  font-size: 11px;
+}
+
+/* Section 2: Checklist & Chữ ký Founder */
+.vf-fp-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.vf-fp-checklist li {
+  position: relative;
+  padding-left: 22px;
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.vf-fp-checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 10px;
+  height: 1px;
+  background: #dfc08f;
+}
+
+.vf-fp-founder {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(223, 192, 143, 0.2);
+}
+
+.vf-fp-signature {
+  height: 44px;
+  width: auto;
+  opacity: 0.92;
+}
+
+.vf-fp-founder-role {
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(223, 192, 143, 0.85);
+}
+
+.vf-fp-founder-name {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 20px;
+  color: #ffffff;
+  margin-top: 2px;
+}
+
+/* Header căn giữa cho Dịch vụ, Bảng giá & Đánh giá */
+.vf-fp-center-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 48px;
+}
+
+.vf-fp-center-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  flex-wrap: wrap;
+  margin-top: 34px;
+}
+
+/* Section 3: 3 thẻ dịch vụ kính khói mờ lật dựng theo bước chân anh Barber */
+.vf-fp-service-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.vf-fp-service-card {
+  padding: 30px 28px;
+  background: rgba(14, 10, 7, 0.52);
+  border: 1px solid rgba(223, 192, 143, 0.2);
+  border-top: 2px solid rgba(223, 192, 143, 0.62);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+}
+
+.vf-fp-service-card:hover {
+  border-color: rgba(223, 192, 143, 0.56);
+  background: rgba(18, 13, 9, 0.72);
+}
+
+.vf-fp-service-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.vf-fp-service-num {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 22px;
+  color: #dfc08f;
+}
+
+.vf-fp-service-time {
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 11.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.vf-fp-service-card h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 12px;
+}
+
+.vf-fp-service-card p {
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0 0 24px;
+  flex: 1;
+}
+
+.vf-fp-service-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.vf-fp-service-foot strong {
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #dfc08f;
+}
+
+/* Section 4: Thông số AI tối giản */
+.vf-3d-stat-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 28px;
+  padding: 4px 0;
+}
+
+.vf-3d-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vf-3d-stat-item strong {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: #dfc08f;
+  line-height: 1.1;
+}
+
+.vf-3d-stat-item span {
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 11.5px;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.vf-3d-stat-sep {
+  width: 1px;
+  height: 30px;
+  background: rgba(223, 192, 143, 0.28);
+}
+
+/* Section 5: Bảng giá Luxury 2 cột trên nền kéo 3D */
+.vf-fp-pricing-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px 56px;
+  padding: 36px 40px;
+  background: rgba(12, 9, 6, 0.54);
+  border: 1px solid rgba(223, 192, 143, 0.18);
+  backdrop-filter: blur(10px);
+}
+
+.vf-fp-pricing-col {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.vf-fp-price-row {
+  transition: transform 0.25s ease;
+}
+
+.vf-fp-price-row:hover {
+  transform: translateX(4px);
+}
+
+.vf-fp-price-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.vf-fp-price-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.vf-fp-price-dots {
+  flex: 1;
+  border-bottom: 1px dashed rgba(223, 192, 143, 0.35);
+  transform: translateY(-4px);
+}
+
+.vf-fp-price-val {
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #dfc08f;
+  white-space: nowrap;
+}
+
+.vf-fp-price-desc {
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 5px 0 0;
+}
+
+/* Section 6: Danh sách Master Barbers */
+.vf-3d-roster-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 28px;
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  color: rgba(223, 192, 143, 0.92);
+}
+
+.vf-3d-dot-sep {
+  font-style: normal;
+  margin: 0 8px 0 4px;
+  color: rgba(255, 255, 255, 0.32);
+}
+
+/* Section 7: Đánh giá khách hàng & CTA cuối trang */
+.vf-fp-review-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.vf-fp-review-card {
+  padding: 28px 26px;
+  background: rgba(12, 9, 6, 0.62);
+  border: 1px solid rgba(223, 192, 143, 0.18);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.vf-fp-stars {
+  color: #e6bf73;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.vf-fp-review-quote {
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 14px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  flex: 1;
+}
+
+.vf-fp-review-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.vf-fp-review-author img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(223, 192, 143, 0.55);
+}
+
+.vf-fp-review-author strong {
+  display: block;
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.vf-fp-review-author span {
+  display: block;
+  font-size: 12px;
+  color: rgba(223, 192, 143, 0.78);
+}
+
+.vf-fp-closing-cta {
+  text-align: center;
+  margin-top: 38px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(223, 192, 143, 0.18);
+  will-change: transform, opacity;
+}
+
+.vf-fp-closing-cta h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 500;
+  color: #ffffff;
+  margin: 0;
+}
+
+.vf-3d-scroll-cue {
+  pointer-events: auto;
+}
+
+@media (max-width: 991px) {
+  .vf-fp-service-track,
+  .vf-fp-ai-track,
+  .vf-fp-pricing-track,
+  .vf-fp-masters-track,
+  .vf-fp-finale-track {
+    min-height: auto;
+  }
+  .vf-fp-sticky-frame {
+    position: relative;
+    min-height: auto;
+    padding: 88px 0 64px;
+  }
+  .vf-fp-section {
+    min-height: auto;
+    padding: 96px 0 72px;
+  }
+  .vf-fp-hero {
+    min-height: 100vh;
+    align-items: flex-end;
+    padding-bottom: 96px;
+  }
+  .vf-fp-container {
+    padding: 0 20px;
+  }
+  .vf-fp-align-left,
+  .vf-fp-align-right {
+    align-items: center;
+  }
+  .vf-3d-editorial {
+    max-width: 100%;
+    text-align: center;
+    padding: 20px 18px;
+    background: linear-gradient(180deg, rgba(11, 8, 6, 0.35) 0%, rgba(11, 8, 6, 0.84) 100%);
+  }
+  .vf-3d-eyebrow,
+  .vf-3d-actions,
+  .vf-3d-stat-strip,
+  .vf-3d-roster-line,
+  .vf-fp-founder {
+    justify-content: center;
+  }
+  .vf-3d-lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .vf-fp-checklist {
+    text-align: left;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .vf-fp-service-grid,
+  .vf-fp-pricing-grid,
+  .vf-fp-review-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .vf-fp-pricing-grid {
+    padding: 24px 20px;
+  }
+}
+
+/* ==========================================================================
+   6. CÔNG TẮC GỢI Ý KÉO DÂY ĐÈN EDISON & FOOTER LUXURY EDITORIAL
+   ========================================================================== */
+.vf-lamp-switch-pill {
+  position: fixed;
+  top: 92px;
+  right: 26px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(223, 192, 143, 0.34);
+  background: rgba(16, 11, 7, 0.68);
+  backdrop-filter: blur(10px);
+  color: rgba(255, 240, 214, 0.88);
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: all 0.28s ease;
+}
+
+.vf-lamp-switch-pill:hover {
+  border-color: #f2cf8d;
+  background: rgba(28, 19, 12, 0.86);
+  transform: translateY(-1px);
+}
+
+.vf-lamp-switch-pill.is-on {
+  border-color: rgba(255, 214, 128, 0.78);
+  background: rgba(44, 29, 14, 0.82);
+  color: #ffe7b8;
+  box-shadow: 0 0 22px rgba(255, 196, 98, 0.28);
+}
+
+.vf-lamp-switch-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(223, 192, 143, 0.5);
+  transition: all 0.3s ease;
+}
+
+.vf-lamp-switch-pill.is-on .vf-lamp-switch-dot {
+  background: #ffd479;
+  box-shadow: 0 0 12px #ffc85c;
+}
+
+/* Luxury Editorial Footer */
+.customer-motion-scope .vf-footer {
+  position: relative;
+  z-index: 10;
+  background: linear-gradient(180deg, #120c08 0%, #0b0805 100%) !important;
+  color: rgba(255, 255, 255, 0.78);
+  padding: 0 !important;
+  border-top: 1px solid rgba(223, 192, 143, 0.14);
+}
+
+.vf-footer-glow-line {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(223, 192, 143, 0.55) 50%,
+    transparent 100%
+  );
+}
+
+.vf-footer-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 72px 36px 34px;
+}
+
+.vf-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 0.9fr 1fr 1.25fr;
+  gap: 48px;
+  padding-bottom: 52px;
+  border-bottom: 1px solid rgba(223, 192, 143, 0.14);
+}
+
+.vf-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  margin-bottom: 18px;
+}
+
+.vf-footer-brand-name {
+  display: block;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.1;
+  letter-spacing: 0.4px;
+}
+
+.vf-footer-brand-sub {
+  display: block;
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #dfc08f;
+  margin-top: 4px;
+}
+
+.vf-footer-tagline {
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 14px !important;
+  line-height: 1.75 !important;
+  color: rgba(255, 255, 255, 0.62) !important;
+  max-width: 340px;
+  margin: 0 0 24px !important;
+}
+
+.vf-footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vf-footer-socials a {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(223, 192, 143, 0.28);
+  background: rgba(255, 255, 255, 0.03);
+  color: #dfc08f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.26s ease;
+}
+
+.vf-footer-socials a:hover {
+  background: #dfc08f;
+  border-color: #dfc08f;
+  color: #120c08;
+  transform: translateY(-2px);
+}
+
+.vf-footer-heading {
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #dfc08f;
+  margin: 0 0 22px;
+}
+
+.vf-footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.vf-footer-links a {
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  transition: color 0.22s ease, transform 0.22s ease;
+  display: inline-block;
+}
+
+.vf-footer-links a:hover {
+  color: #dfc08f;
+  transform: translateX(4px);
+}
+
+.vf-footer-hours {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.vf-footer-hour-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(223, 192, 143, 0.18);
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 13.5px;
+}
+
+.vf-footer-hour-row span {
+  color: rgba(255, 255, 255, 0.64);
+}
+
+.vf-footer-hour-row strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.vf-footer-open-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(74, 222, 128, 0.08);
+  border: 1px solid rgba(74, 222, 128, 0.28);
+  color: #9ae6b4;
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 12px;
+}
+
+.vf-footer-open-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px #4ade80;
+}
+
+.vf-footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.vf-footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  transition: color 0.22s ease;
+}
+
+.vf-footer-contact-item i {
+  color: #dfc08f;
+  font-size: 14px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.vf-footer-phone {
+  font-size: 17px;
+  font-weight: 700;
+  color: #dfc08f !important;
+  letter-spacing: 0.5px;
+}
+
+.vf-footer-contact-item:hover {
+  color: #dfc08f;
+}
+
+.vf-footer-book-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 22px;
+  border: 1px solid #d4b27e;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #d7b682 0%, #b38e5c 100%);
+  color: #120d09 !important;
+  text-decoration: none;
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.vf-footer-book-btn:hover {
+  color: #120d09 !important;
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.vf-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 26px;
+}
+
+.vf-footer-bottom p {
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 12.5px !important;
+  color: rgba(255, 255, 255, 0.46) !important;
+  margin: 0 !important;
+}
+
+.vf-footer-bottom-meta {
+  color: rgba(223, 192, 143, 0.62) !important;
+}
+
+@media (max-width: 991px) {
+  .vf-lamp-switch-pill {
+    top: auto;
+    bottom: 20px;
+    left: 16px;
+    right: auto;
+  }
+  .vf-footer-inner {
+    padding: 56px 22px 28px;
+  }
+  .vf-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .vf-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .vf-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ==========================================================================
+   7. SUB-PAGES 3D ATELIER LUXURY SYSTEM (ĐỒNG BỘ 100% VỚI TRANG CHỦ 3D)
+   Áp dụng cho: /about, /services, /pricing, /contact, /booking, /ai-stylist
+   ========================================================================== */
+.vf-subpage-root {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #160f09;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.vf-subpage-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.vf-subpage-container {
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 36px;
+}
+
+.vf-subpage-hero {
+  position: relative;
+  min-height: auto;
+  display: flex;
+  align-items: center;
+  padding: 118px 0 34px;
+  pointer-events: none;
+}
+
+.vf-subpage-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(12, 8, 5, 0.72) 0%,
+    rgba(12, 8, 5, 0.36) 46%,
+    rgba(12, 8, 5, 0.04) 74%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.vf-subpage-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  pointer-events: auto;
+}
+
+.vf-subpage-hero .vf-3d-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 30px;
+  height: 1px;
+  background: linear-gradient(90deg, #dfc08f, rgba(223, 192, 143, 0.25));
+}
+
+.vf-3d-headline {
+  font-family: "Playfair Display", Georgia, serif !important;
+  color: #ffffff !important;
+  font-size: clamp(34px, 4vw, 54px) !important;
+  font-weight: 600 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.015em !important;
+  margin: 0 0 16px !important;
+  text-shadow: 0 12px 34px rgba(0, 0, 0, 0.68);
+}
+
+.vf-3d-headline em {
+  color: #dfc08f !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+}
+
+.vf-subpage-hero .vf-3d-lead {
+  margin-bottom: 20px;
+}
+
+.vf-subpage-hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.vf-subpage-hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid rgba(223, 192, 143, 0.3);
+  background: rgba(16, 11, 7, 0.64);
+  backdrop-filter: blur(8px);
+  color: rgba(255, 240, 214, 0.92);
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.vf-subpage-hero-chip strong {
+  color: #dfc08f;
+  font-weight: 700;
+}
+
+.vf-subpage-body {
+  position: relative;
+  padding: 6px 0 88px;
+  background: transparent;
+}
+
+/* Thẻ kính khói obsidian chuẩn Atelier */
+.vf-glass-panel {
+  background: rgba(14, 10, 7, 0.74);
+  border: 1px solid rgba(223, 192, 143, 0.22);
+  border-top: 2px solid rgba(223, 192, 143, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+  border-radius: 6px;
+}
+
+.vf-glass-subcard {
+  background: rgba(22, 15, 10, 0.64);
+  border: 1px solid rgba(223, 192, 143, 0.16);
+  border-radius: 6px;
+  transition: border-color 0.28s ease, transform 0.28s ease, background 0.28s ease;
+}
+
+.vf-glass-subcard:hover {
+  border-color: rgba(223, 192, 143, 0.46);
+  background: rgba(28, 19, 13, 0.78);
+  transform: translateY(-2px);
+}
+
+.vf-section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3.4px;
+  text-transform: uppercase;
+  color: #dfc08f;
+  margin-bottom: 12px;
+}
+
+.vf-section-kicker::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: #dfc08f;
+}
+
+.vf-section-heading {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #ffffff;
+  margin: 0 0 14px;
+}
+
+.vf-section-heading em {
+  font-style: italic;
+  color: #dfc08f;
+}
+
+.vf-section-desc {
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0;
+}
+
+/* Input & Dropdown kính tối */
+.vf-glass-input {
+  width: 100%;
+  height: 52px;
+  padding: 0 44px 0 18px;
+  border-radius: 6px;
+  border: 1px solid rgba(223, 192, 143, 0.32);
+  background: rgba(16, 11, 7, 0.84);
+  color: #ffffff;
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 14.5px;
+  outline: none;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.vf-glass-input::placeholder {
+  color: rgba(255, 255, 255, 0.44);
+}
+
+.vf-glass-input:focus {
+  border-color: #dfc08f;
+  box-shadow: 0 0 0 3px rgba(223, 192, 143, 0.18);
+}
+
+.vf-glass-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: rgba(20, 14, 9, 0.96);
+  border: 1px solid rgba(223, 192, 143, 0.34);
+  border-radius: 6px;
+  padding: 6px 0;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(16px);
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.vf-glass-dropdown-item {
+  padding: 10px 18px;
+  cursor: pointer;
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.vf-glass-dropdown-item:hover,
+.vf-glass-dropdown-item.is-active {
+  background: rgba(223, 192, 143, 0.14);
+  color: #dfc08f;
+}
+
+/* ==========================================================================
+   7A. SERVICES PAGE & SERVICE CARD (DARK-GOLD LUXURY)
+   ========================================================================== */
+.vf-subpage-services .ss-cat-block {
+  background: rgba(14, 10, 7, 0.72);
+  border: 1px solid rgba(223, 192, 143, 0.22);
+  border-radius: 6px;
+  backdrop-filter: blur(12px);
+  margin-bottom: 18px;
+  transition: border-color 0.25s ease;
+}
+
+.vf-subpage-services .ss-cat-block:hover {
+  border-color: rgba(223, 192, 143, 0.45);
+}
+
+.vf-subpage-services .ss-cat-toggle {
+  padding: 18px 22px;
+}
+
+.vf-subpage-services .ss-cat-toggle:hover {
+  background: rgba(223, 192, 143, 0.08);
+}
+
+.vf-subpage-services .ss-cat-name {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.vf-subpage-services .ss-cat-meta {
+  color: rgba(223, 192, 143, 0.8);
+  font-size: 13px;
+}
+
+.vf-subpage-services .ss-cat-arrow {
+  color: #dfc08f;
+}
+
+.vf-subpage-services .ss-cat-body {
+  padding: 8px 18px 22px;
+}
+
+.vf-subpage-services .service-card {
+  background: rgba(22, 15, 10, 0.78) !important;
+  border: 1px solid rgba(223, 192, 143, 0.2) !important;
+  border-radius: 6px !important;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vf-subpage-services .service-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(223, 192, 143, 0.56) !important;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.52);
+}
+
+.vf-subpage-services .service-card__category {
+  background: rgba(16, 11, 7, 0.84) !important;
+  border: 1px solid rgba(223, 192, 143, 0.42);
+  color: #dfc08f !important;
+  letter-spacing: 1px;
+}
+
+.vf-subpage-services .service-card__body {
+  background: transparent !important;
+}
+
+.vf-subpage-services .service-card__title {
+  font-family: "Playfair Display", Georgia, serif !important;
+  color: #ffffff !important;
+  font-size: 21px !important;
+}
+
+.vf-subpage-services .service-card__desc {
+  color: rgba(255, 255, 255, 0.68) !important;
+  font-size: 13.5px !important;
+}
+
+.vf-subpage-services .service-card__duration {
+  color: rgba(223, 192, 143, 0.85) !important;
+}
+
+.vf-subpage-services .service-card__rating-val {
+  color: #ffffff !important;
+}
+
+.vf-subpage-services .service-card__rating-cnt {
+  color: rgba(255, 255, 255, 0.55) !important;
+}
+
+.vf-subpage-services .service-card__footer {
+  border-top: 1px solid rgba(223, 192, 143, 0.14) !important;
+}
+
+.vf-subpage-services .service-card__price {
+  color: #dfc08f !important;
+  font-family: "Be Vietnam Pro", "Inter", sans-serif !important;
+  font-weight: 700 !important;
+}
+
+.vf-subpage-services .service-card .button-4 {
+  background: linear-gradient(135deg, #d7b682 0%, #b38e5c 100%) !important;
+  border: 1px solid #d4b27e !important;
+  color: #120d09 !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.2px;
+}
+
+.vf-subpage-services .service-card .button-4 span {
+  color: #120d09 !important;
+}
+
+/* ==========================================================================
+   7B. ABOUT PAGE (HERITAGE + REVIEWS)
+   ========================================================================== */
+.vf-about-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 42px;
+}
+
+.vf-about-pillar {
+  padding: 28px 26px;
+}
+
+.vf-about-pillar-num {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 32px;
+  color: #dfc08f;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.vf-about-pillar h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 21px;
+  color: #ffffff;
+  margin: 0 0 10px;
+}
+
+.vf-about-pillar p {
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.68);
+  margin: 0;
+}
+
+.vf-about-story-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.15fr;
+  gap: 44px;
+  align-items: center;
+  padding: 40px;
+  margin-bottom: 56px;
+}
+
+.vf-about-story-photo {
+  position: relative;
+  border: 1px solid rgba(223, 192, 143, 0.34);
+  padding: 10px;
+  background: rgba(18, 12, 8, 0.72);
+}
+
+.vf-about-story-photo img {
+  width: 100%;
+  height: 410px;
+  object-fit: cover;
+  display: block;
+}
+
+.vf-about-review-scroll {
+  max-height: 380px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 8px;
+}
+
+.vf-about-review-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.vf-about-review-scroll::-webkit-scrollbar-thumb {
+  background: rgba(223, 192, 143, 0.35);
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   7C. PRICING PAGE (LIVE LUXURY MENU + FRAMED POSTER)
+   ========================================================================== */
+.vf-pricing-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.vf-pricing-tab {
+  padding: 9px 18px;
+  border-radius: 2px;
+  border: 1px solid rgba(223, 192, 143, 0.26);
+  background: rgba(16, 11, 7, 0.68);
+  color: rgba(255, 255, 255, 0.78);
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.vf-pricing-tab:hover {
+  border-color: rgba(223, 192, 143, 0.6);
+  color: #dfc08f;
+}
+
+.vf-pricing-tab.is-active {
+  background: linear-gradient(135deg, #d7b682 0%, #b38e5c 100%);
+  border-color: #dfc08f;
+  color: #120d09;
+}
+
+.vf-pricing-live-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 44px;
+  width: 100%;
+}
+
+.vf-pricing-item-row {
+  min-width: 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(223, 192, 143, 0.14);
+  transition: transform 0.22s ease;
+}
+
+.vf-pricing-item-row:hover {
+  transform: translateX(4px);
+}
+
+.vf-subpage-pricing .vf-fp-price-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.vf-subpage-pricing .vf-fp-price-title {
+  white-space: normal;
+  line-height: 1.38;
+  font-size: 18px;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.vf-subpage-pricing .vf-fp-price-dots {
+  display: none;
+}
+
+.vf-subpage-pricing .vf-fp-price-val {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding-top: 2px;
+}
+
+.vf-subpage-pricing .vf-fp-price-desc {
+  overflow-wrap: break-word;
+  line-height: 1.6;
+}
+
+.vf-pricing-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 5px 12px;
+  border: 1px solid rgba(223, 192, 143, 0.36);
+  background: rgba(223, 192, 143, 0.08);
+  color: #dfc08f;
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.vf-pricing-mini-btn:hover {
+  background: #dfc08f;
+  color: #120d09;
+}
+
+.vf-pricing-poster-frame {
+  padding: 18px;
+  border: 1px solid rgba(223, 192, 143, 0.36);
+  background: rgba(14, 10, 7, 0.8);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65);
+}
+
+/* ==========================================================================
+   7D. CONTACT PAGE (GLASS CARDS + GOLD-FRAMED MAP)
+   ========================================================================== */
+.vf-contact-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 34px;
+}
+
+.vf-contact-card {
+  padding: 32px 26px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.vf-contact-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid rgba(223, 192, 143, 0.45);
+  background: rgba(223, 192, 143, 0.1);
+  color: #dfc08f;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.vf-contact-card h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 22px;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.vf-contact-card p,
+.vf-contact-card a {
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.vf-contact-card a:hover {
+  color: #dfc08f;
+}
+
+.vf-contact-map-frame {
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgba(223, 192, 143, 0.32);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.vf-contact-map-frame iframe {
+  width: 100%;
+  height: 460px;
+  display: block;
+  border: 0;
+  filter: saturate(0.85) contrast(1.04);
+}
+
+/* ==========================================================================
+   7E. BOOKING PAGE DARK-GOLD SMOKED GLASS OVERRIDES (SCOPED TO .vf-subpage-booking)
+   ========================================================================== */
+.vf-subpage-booking .bp-wrap {
+  background: transparent !important;
+  min-height: auto !important;
+}
+
+.vf-subpage-booking .bp-content {
+  padding-top: 8px;
+  padding-bottom: 84px;
+}
+
+.vf-subpage-booking .ci-card,
+.vf-subpage-booking .ss-card,
+.vf-subpage-booking .bd-card,
+.vf-subpage-booking .tg-card,
+.vf-subpage-booking .bs-card,
+.vf-subpage-booking .vc-card,
+.vf-subpage-booking .bn-card,
+.vf-subpage-booking .bs-wrap {
+  background: rgba(14, 10, 7, 0.76) !important;
+  border: 1px solid rgba(223, 192, 143, 0.24) !important;
+  border-top: 2px solid rgba(223, 192, 143, 0.56) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45) !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.vf-subpage-booking .ci-title,
+.vf-subpage-booking .ss-title,
+.vf-subpage-booking .bd-title,
+.vf-subpage-booking .tg-title,
+.vf-subpage-booking .bs-title,
+.vf-subpage-booking .vc-title,
+.vf-subpage-booking .bn-title,
+.vf-subpage-booking .bs-header-title {
+  font-family: "Playfair Display", Georgia, serif !important;
+  color: #ffffff !important;
+  font-size: 20px !important;
+}
+
+.vf-subpage-booking .ci-bar,
+.vf-subpage-booking .ss-bar,
+.vf-subpage-booking .bd-bar,
+.vf-subpage-booking .tg-bar,
+.vf-subpage-booking .bs-bar,
+.vf-subpage-booking .vc-bar,
+.vf-subpage-booking .bn-bar {
+  background: #dfc08f !important;
+}
+
+.vf-subpage-booking .ci-hint,
+.vf-subpage-booking .ss-count,
+.vf-subpage-booking .bd-hint,
+.vf-subpage-booking .tg-sub,
+.vf-subpage-booking .bs-count,
+.vf-subpage-booking .bn-hint,
+.vf-subpage-booking .bn-counter,
+.vf-subpage-booking .vc-status,
+.vf-subpage-booking .ss-empty,
+.vf-subpage-booking .bs-empty,
+.vf-subpage-booking .bs-row-label,
+.vf-subpage-booking .bs-services-label,
+.vf-subpage-booking .bs-duration,
+.vf-subpage-booking .bs-price-label,
+.vf-subpage-booking .bs-terms,
+.vf-subpage-booking .tg-legend-label {
+  color: rgba(255, 255, 255, 0.64) !important;
+}
+
+.vf-subpage-booking .ci-label,
+.vf-subpage-booking .bd-label,
+.vf-subpage-booking .bs-row-value,
+.vf-subpage-booking .bs-service-name,
+.vf-subpage-booking .bs-service-price,
+.vf-subpage-booking .bs-duration-value,
+.vf-subpage-booking .bs-price-value,
+.vf-subpage-booking .bs-total-label {
+  color: #ffffff !important;
+}
+
+.vf-subpage-booking .bs-row-value.is-empty,
+.vf-subpage-booking .bs-empty-services,
+.vf-subpage-booking .bs-price-value--muted {
+  color: rgba(255, 255, 255, 0.42) !important;
+}
+
+.vf-subpage-booking .bs-price-value--gold,
+.vf-subpage-booking .bs-total-value,
+.vf-subpage-booking .ss-count strong {
+  color: #dfc08f !important;
+}
+
+.vf-subpage-booking .bs-price-value--green {
+  color: #4ade80 !important;
+}
+
+.vf-subpage-booking .ci-input,
+.vf-subpage-booking input.ci-input,
+.vf-subpage-booking .bd-input,
+.vf-subpage-booking .bn-textarea {
+  background: rgba(24, 17, 11, 0.88) !important;
+  border: 1px solid rgba(223, 192, 143, 0.28) !important;
+  color: #ffffff !important;
+  color-scheme: dark;
+}
+
+.vf-subpage-booking .ci-input:-webkit-autofill {
+  -webkit-text-fill-color: #ffffff !important;
+  -webkit-box-shadow: 0 0 0 1000px #18110b inset !important;
+  box-shadow: 0 0 0 1000px #18110b inset !important;
+}
+
+.vf-subpage-booking .ci-input::placeholder,
+.vf-subpage-booking .bn-textarea::placeholder,
+.vf-subpage-booking .vc-input::placeholder {
+  color: rgba(255, 255, 255, 0.38) !important;
+}
+
+/* Booking ServiceSelector inline filter buttons & dropdowns */
+.vf-subpage-booking .ss-card > .d-flex {
+  border-bottom-color: rgba(223, 192, 143, 0.16) !important;
+}
+
+.vf-subpage-booking .ss-card > .d-flex button {
+  background-color: rgba(24, 17, 11, 0.88) !important;
+  border-color: rgba(223, 192, 143, 0.3) !important;
+  color: #ffffff !important;
+}
+
+.vf-subpage-booking .ss-card > .d-flex > div > div:not([style*="fixed"]) {
+  background: rgba(18, 12, 8, 0.96) !important;
+  border-color: rgba(223, 192, 143, 0.32) !important;
+  color: #ffffff !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65) !important;
+}
+
+.vf-subpage-booking .ss-card > .d-flex label {
+  color: rgba(255, 255, 255, 0.86) !important;
+}
+
+.vf-subpage-booking .ss-cat-block {
+  background: rgba(24, 17, 11, 0.68) !important;
+  border: 1px solid rgba(223, 192, 143, 0.18) !important;
+}
+
+.vf-subpage-booking .ss-cat-name {
+  color: #ffffff !important;
+}
+
+.vf-subpage-booking .ss-cat-meta,
+.vf-subpage-booking .ss-cat-arrow {
+  color: rgba(223, 192, 143, 0.82) !important;
+}
+
+.vf-subpage-booking .sc-root {
+  background: rgba(20, 14, 9, 0.82) !important;
+  border: 1px solid rgba(223, 192, 143, 0.2) !important;
+}
+
+.vf-subpage-booking .sc-root:hover:not(.sc-disabled) {
+  border-color: rgba(223, 192, 143, 0.56) !important;
+}
+
+.vf-subpage-booking .sc-root.sc-selected {
+  background: rgba(223, 192, 143, 0.16) !important;
+  border-color: #dfc08f !important;
+  box-shadow: 0 0 0 2px rgba(223, 192, 143, 0.24) !important;
+}
+
+.vf-subpage-booking .sc-name {
+  color: #ffffff !important;
+}
+
+.vf-subpage-booking .sc-name.sc-name-on {
+  color: #f4d69e !important;
+}
+
+.vf-subpage-booking .sc-price,
+.vf-subpage-booking .sc-price.sc-price-on {
+  color: #dfc08f !important;
+}
+
+.vf-subpage-booking .sc-duration {
+  color: rgba(255, 255, 255, 0.58) !important;
+}
+
+.vf-subpage-booking .sc-check {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(223, 192, 143, 0.42) !important;
+}
+
+.vf-subpage-booking .sc-check.sc-check-on {
+  background: #dfc08f !important;
+  border-color: #dfc08f !important;
+  color: #120d09 !important;
+}
+
+/* Booking Date Days & Time Slots */
+.vf-subpage-booking .bd-day {
+  background: rgba(24, 17, 11, 0.82) !important;
+  border: 1px solid rgba(223, 192, 143, 0.22) !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.vf-subpage-booking .bd-day:hover {
+  border-color: #dfc08f !important;
+}
+
+.vf-subpage-booking .bd-day.is-selected {
+  background: linear-gradient(135deg, #d7b682 0%, #b38e5c 100%) !important;
+  border-color: #dfc08f !important;
+  color: #120d09 !important;
+}
+
+.vf-subpage-booking .bd-day.is-selected .bd-day-label,
+.vf-subpage-booking .bd-day.is-selected .bd-day-number {
+  color: #120d09 !important;
+}
+
+.vf-subpage-booking .tg-slot {
+  background: rgba(24, 17, 11, 0.82) !important;
+  border: 1px solid rgba(223, 192, 143, 0.24) !important;
+  color: #ffffff !important;
+}
+
+.vf-subpage-booking .tg-slot:hover:not(:disabled) {
+  border-color: #dfc08f !important;
+  color: #dfc08f !important;
+}
+
+.vf-subpage-booking .tg-slot.is-selected {
+  background: linear-gradient(135deg, #d7b682 0%, #b38e5c 100%) !important;
+  border-color: #dfc08f !important;
+  color: #120d09 !important;
+}
+
+.vf-subpage-booking .tg-slot.is-locked {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.vf-subpage-booking .tg-empty {
+  background: rgba(24, 17, 11, 0.65) !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  border: 1px dashed rgba(223, 192, 143, 0.22);
+}
+
+.vf-subpage-booking .tg-legend {
+  border-top-color: rgba(223, 192, 143, 0.16) !important;
+}
+
+.vf-subpage-booking .tg-legend-swatch {
+  background: rgba(24, 17, 11, 0.82) !important;
+  border-color: rgba(223, 192, 143, 0.3) !important;
+}
+
+.vf-subpage-booking .tg-legend-swatch.is-selected {
+  background: #dfc08f !important;
+  border-color: #dfc08f !important;
+}
+
+.vf-subpage-booking .tg-legend-swatch.is-locked {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Booking Barber Cards & Choice Buttons */
+.vf-subpage-booking .bc-root {
+  background: rgba(24, 17, 11, 0.78) !important;
+  border: 1px solid rgba(223, 192, 143, 0.24) !important;
+  color: #ffffff !important;
+}
+
+.vf-subpage-booking .bc-root:hover {
+  border-color: rgba(223, 192, 143, 0.62) !important;
+  background: rgba(34, 24, 15, 0.88) !important;
+}
+
+.vf-subpage-booking .bc-root.is-selected {
+  background: rgba(223, 192, 143, 0.16) !important;
+  border-color: #dfc08f !important;
+}
+
+.vf-subpage-booking .bc-name,
+.vf-subpage-booking .bc-rating-value,
+.vf-subpage-booking .bs-selected-view .text-gray-900 {
+  color: #ffffff !important;
+}
+
+.vf-subpage-booking .bc-desc,
+.vf-subpage-booking .bc-rating-count,
+.vf-subpage-booking .bc-root p,
+.vf-subpage-booking .bs-selected-view .text-gray-500 {
+  color: rgba(255, 255, 255, 0.68) !important;
+}
+
+.vf-subpage-booking .bc-badge {
+  background: rgba(223, 192, 143, 0.18) !important;
+  color: #dfc08f !important;
+}
+
+.vf-subpage-booking .bs-card .bg-gray-50 {
+  background: rgba(223, 192, 143, 0.14) !important;
+}
+
+.vf-subpage-booking .bs-card button.bg-white,
+.vf-subpage-booking .bs-card button.text-gray-500 {
+  background: rgba(24, 17, 11, 0.8) !important;
+  border-color: rgba(223, 192, 143, 0.34) !important;
+  color: #dfc08f !important;
+}
+
+/* Booking Voucher & Summary Footer */
+.vf-subpage-booking .vc-item {
+  background: rgba(24, 17, 11, 0.78) !important;
+  border: 1px solid rgba(223, 192, 143, 0.24) !important;
+}
+
+.vf-subpage-booking .vc-input,
+.vf-subpage-booking .vc-name {
+  color: #ffffff !important;
+}
+
+.vf-subpage-booking .vc-desc {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+.vf-subpage-booking .vc-item-locked {
+  background: rgba(16, 11, 7, 0.5) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.vf-subpage-booking .vc-apply-inline-btn {
+  background: linear-gradient(135deg, #d7b682 0%, #b38e5c 100%) !important;
+  color: #120d09 !important;
+}
+
+.vf-subpage-booking .vc-apply-inline-btn.is-active {
+  background: rgba(239, 68, 68, 0.15) !important;
+  color: #fca5a5 !important;
+  border-color: rgba(248, 113, 113, 0.5) !important;
+}
+
+.vf-subpage-booking .bs-header {
+  border-bottom-color: rgba(223, 192, 143, 0.16) !important;
+}
+
+.vf-subpage-booking .bs-divider {
+  border-top-color: rgba(223, 192, 143, 0.22) !important;
+}
+
+.vf-subpage-booking .bs-footer {
+  background: rgba(10, 7, 5, 0.88) !important;
+  border-top: 1px solid rgba(223, 192, 143, 0.2) !important;
+}
+
+.vf-subpage-booking .bs-submit-btn {
+  background: linear-gradient(135deg, #d7b682 0%, #b38e5c 100%) !important;
+  color: #120d09 !important;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.vf-subpage-booking .bs-submit-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+/* ==========================================================================
+   7F. AI HAIRSTYLE PAGE (3D FACE SCANNER STUDIO)
+   ========================================================================== */
+.vf-ai-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.vf-ai-choice-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 320px;
+  padding: 40px 28px;
+  background: rgba(20, 14, 9, 0.72);
+  border: 1px solid rgba(223, 192, 143, 0.28);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease,
+    box-shadow 0.32s ease, background 0.32s ease;
+}
+
+.vf-ai-choice-card:hover {
+  transform: translateY(-6px);
+  border-color: #dfc08f;
+  background: rgba(28, 19, 12, 0.86);
+  box-shadow: 0 22px 48px rgba(223, 192, 143, 0.16);
+}
+
+.vf-ai-choice-orb {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 1px solid rgba(223, 192, 143, 0.55);
+  background: radial-gradient(circle, rgba(223, 192, 143, 0.22) 0%, rgba(16, 11, 7, 0.9) 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #dfc08f;
+  margin-bottom: 22px;
+  transition: transform 0.32s ease, box-shadow 0.32s ease;
+}
+
+.vf-ai-choice-card:hover .vf-ai-choice-orb {
+  transform: scale(1.08);
+  box-shadow: 0 0 28px rgba(223, 192, 143, 0.32);
+}
+
+.vf-ai-choice-card h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 10px;
+}
+
+.vf-ai-choice-card p {
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.68);
+  max-width: 300px;
+  margin: 0;
+  line-height: 1.65;
+}
+
+.vf-ai-group-panel {
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(16, 11, 7, 0.78);
+  border: 1px solid rgba(223, 192, 143, 0.22);
+}
+
+.vf-ai-group-header {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(223, 192, 143, 0.16);
+}
+
+.vf-ai-group-header.is-best {
+  background: rgba(74, 222, 128, 0.12);
+  color: #86efac;
+}
+
+.vf-ai-group-header.is-good {
+  background: rgba(250, 204, 21, 0.12);
+  color: #fde047;
+}
+
+.vf-ai-group-header.is-low {
+  background: rgba(248, 113, 113, 0.12);
+  color: #fca5a5;
+}
+
+.vf-ai-style-card {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(223, 192, 143, 0.28);
+  background: #110c08;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.vf-ai-style-card:hover {
+  transform: translateY(-4px);
+  border-color: #dfc08f;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+@media (max-width: 991px) {
+  .vf-subpage-container {
+    padding: 0 20px;
+  }
+  .vf-subpage-hero {
+    min-height: auto;
+    padding: 104px 0 28px;
+  }
+  .vf-subpage-hero::before {
+    background: linear-gradient(
+      180deg,
+      rgba(12, 8, 5, 0.45) 0%,
+      rgba(12, 8, 5, 0.82) 100%
+    );
+  }
+  .vf-subpage-hero-inner {
+    max-width: 100%;
+    text-align: center;
+  }
+  .vf-subpage-hero-inner .vf-3d-eyebrow,
+  .vf-subpage-hero-inner .vf-3d-actions,
+  .vf-subpage-hero-meta {
+    justify-content: center;
+  }
+  .vf-subpage-hero-inner .vf-3d-lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .vf-about-pillars,
+  .vf-about-story-grid,
+  .vf-pricing-live-grid,
+  .vf-contact-cards,
+  .vf-ai-choice-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .vf-about-story-grid {
+    padding: 26px 20px;
+  }
+}
+
+/* ==========================================================================
+   8. VINTAGE FADE BARBER LOGO (HERITAGE GOLD CREST & METALLIC SERIF)
+   ========================================================================== */
+.customer-motion-scope .vf-brand-logo {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none !important;
+  width: auto !important;
+  padding: 2px 0 !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.customer-motion-scope .vf-brand-logo:hover {
+  transform: translateY(-1px);
+}
+
+.vf-brand-crest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.55));
+  transition: filter 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vf-brand-logo:hover .vf-brand-crest {
+  filter: drop-shadow(0 4px 14px rgba(223, 192, 143, 0.34));
+  transform: scale(1.04);
+}
+
+.vf-brand-shears-left,
+.vf-brand-shears-right {
+  transform-origin: 32px 30.2px;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vf-brand-logo:hover .vf-brand-shears-left {
+  transform: rotate(-6deg);
+}
+
+.vf-brand-logo:hover .vf-brand-shears-right {
+  transform: rotate(6deg);
+}
+
+.vf-brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  line-height: 1;
+}
+
+.vf-brand-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  background: linear-gradient(180deg, #fffdf8 0%, #f5e2bc 58%, #d2a868 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.65));
+  white-space: nowrap;
+}
+
+.vf-brand-sub {
+  display: block;
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 4.8px;
+  text-transform: uppercase;
+  color: #dfc08f;
+  white-space: nowrap;
+}
+
+@media (max-width: 575px) {
+  .vf-brand-title {
+    font-size: 17px;
+    letter-spacing: 0.1em;
+  }
+  .vf-brand-sub {
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+}
+
+/* ==========================================================================
+   9. AI LOOKBOOK HAIRSTYLE TRY-ON BOARD (BỐ CỤC ẢNH MẪU LUXURY DARK-GOLD)
+   ========================================================================== */
+.vf-lb-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.vf-lb-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(223, 192, 143, 0.18);
+}
+
+.vf-lb-topbar-status {
+  flex: 1;
+  min-width: 220px;
+}
+
+.vf-lb-status-chip {
+  display: inline-block;
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 12.5px;
+  line-height: 1.5;
+  padding: 6px 12px;
+  border-radius: 4px;
+}
+
+.vf-lb-status-chip.is-busy {
+  background: rgba(223, 192, 143, 0.16);
+  border: 1px solid rgba(223, 192, 143, 0.45);
+  color: #f6dfaf;
+}
+
+.vf-lb-status-chip.is-done {
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(74, 222, 128, 0.4);
+  color: #86efac;
+}
+
+.vf-lb-status-chip.is-info {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(223, 192, 143, 0.24);
+  color: rgba(255, 240, 214, 0.8);
+}
+
+.vf-lb-topbar-btns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vf-lb-board {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+/* Cột trái: Ảnh gốc + Dáng khuôn mặt */
+.vf-lb-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vf-lb-current-card,
+.vf-lb-shape-card {
+  background: rgba(18, 12, 8, 0.86);
+  border: 1px solid rgba(223, 192, 143, 0.26);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.vf-lb-current-head {
+  background: linear-gradient(135deg, #2b2016 0%, #1d150e 100%);
+  border-bottom: 1px solid rgba(223, 192, 143, 0.28);
+  padding: 10px 14px;
+  text-align: center;
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #f4d8a6;
+}
+
+.vf-lb-current-media {
+  aspect-ratio: 3 / 3.7;
+  width: 100%;
+  background: #0d0906;
+  overflow: hidden;
+}
+
+.vf-lb-current-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vf-lb-shape-card {
+  padding: 18px 16px;
+  text-align: center;
+}
+
+.vf-lb-shape-kicker {
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.6px;
+  color: rgba(223, 192, 143, 0.85);
+  margin-bottom: 10px;
+}
+
+.vf-lb-shape-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0 10px;
+}
+
+.vf-lb-shape-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.6px;
+}
+
+.vf-lb-shape-sub {
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 12px;
+  color: rgba(223, 192, 143, 0.85);
+  margin-top: 4px;
+}
+
+.vf-lb-char-list {
+  list-style: none;
+  padding: 12px 0 0;
+  margin: 12px 0 0;
+  border-top: 1px solid rgba(223, 192, 143, 0.16);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vf-lb-char-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.vf-lb-char-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #dfc08f;
+}
+
+/* Cột phải: Hàng trên 3 Best | Hàng dưới 3 Good + 2 Less Ideal */
+.vf-lb-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.vf-lb-band {
+  background: rgba(18, 12, 8, 0.78);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(223, 192, 143, 0.2);
+}
+
+.vf-lb-band.is-best {
+  border-color: rgba(74, 222, 128, 0.34);
+}
+
+.vf-lb-band.is-good {
+  border-color: rgba(250, 204, 21, 0.34);
+}
+
+.vf-lb-band.is-low {
+  border-color: rgba(248, 113, 113, 0.34);
+}
+
+.vf-lb-band-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.vf-lb-band-head.is-best {
+  background: linear-gradient(90deg, rgba(34, 197, 94, 0.24), rgba(22, 163, 74, 0.34), rgba(34, 197, 94, 0.24));
+  color: #bbf7d0;
+  border-bottom: 1px solid rgba(74, 222, 128, 0.26);
+}
+
+.vf-lb-band-head.is-good {
+  background: linear-gradient(90deg, rgba(234, 179, 8, 0.2), rgba(217, 119, 6, 0.3), rgba(234, 179, 8, 0.2));
+  color: #fef08a;
+  border-bottom: 1px solid rgba(250, 204, 21, 0.26);
+}
+
+.vf-lb-band-head.is-low {
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.22), rgba(220, 38, 38, 0.32), rgba(239, 68, 68, 0.22));
+  color: #fecaca;
+  border-bottom: 1px solid rgba(248, 113, 113, 0.26);
+}
+
+.vf-lb-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 12px;
+}
+
+.vf-lb-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 12px;
+}
+
+.vf-lb-bottom-split {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px;
+}
+
+/* Từng thẻ kiểu tóc trong bảng Lookbook */
+.vf-lb-card {
+  display: flex;
+  flex-direction: column;
+  background: rgba(14, 10, 7, 0.92);
+  border: 1px solid rgba(223, 192, 143, 0.2);
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.vf-lb-card:hover {
+  transform: translateY(-3px);
+  border-color: #dfc08f;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+.vf-lb-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 3.55;
+  overflow: hidden;
+  background: #0d0906;
+}
+
+.vf-lb-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease, filter 0.3s ease;
+}
+
+.vf-lb-card:hover .vf-lb-card-img {
+  transform: scale(1.05);
+}
+
+.vf-lb-card-img.is-muted {
+  filter: saturate(0.55) brightness(0.92);
+}
+
+.vf-lb-card:hover .vf-lb-card-img.is-muted {
+  filter: saturate(1) brightness(1);
+}
+
+.vf-lb-gen-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 8, 5, 0.52);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 12px;
+}
+
+.vf-lb-gen-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(18, 12, 8, 0.88);
+  border: 1px solid rgba(223, 192, 143, 0.6);
+  color: #f6dfb0;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.vf-lb-score-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  backdrop-filter: blur(6px);
+}
+
+.vf-lb-score-badge.is-best {
+  background: rgba(22, 163, 74, 0.88);
+}
+
+.vf-lb-score-badge.is-good {
+  background: rgba(202, 138, 4, 0.9);
+}
+
+.vf-lb-score-badge.is-low {
+  background: rgba(220, 38, 38, 0.88);
+}
+
+.vf-lb-swapped-pill {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(18, 12, 8, 0.86);
+  border: 1px solid #dfc08f;
+  color: #f6dfb0;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.vf-lb-status-dot {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+.vf-lb-status-dot.is-best {
+  background: #22c55e;
+}
+
+.vf-lb-status-dot.is-good {
+  background: #eab308;
+  color: #1c130b;
+}
+
+.vf-lb-status-dot.is-low {
+  background: #ef4444;
+}
+
+.vf-lb-zoom-hint {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(16, 11, 7, 0.72);
+  color: #dfc08f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.vf-lb-card:hover .vf-lb-zoom-hint {
+  opacity: 1;
+}
+
+.vf-lb-card-label {
+  padding: 8px 8px;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.vf-lb-card-label.is-best {
+  background: rgba(34, 197, 94, 0.14);
+}
+
+.vf-lb-card-label.is-good {
+  background: rgba(234, 179, 8, 0.14);
+}
+
+.vf-lb-card-label.is-low {
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.vf-lb-style-name {
+  display: block;
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vf-lb-card-actions {
+  padding: 8px;
+  background: rgba(12, 8, 5, 0.94);
+}
+
+.vf-lb-book-btn {
+  width: 100%;
+  padding: 7px 6px;
+  border-radius: 3px;
+  border: 1px solid rgba(223, 192, 143, 0.42);
+  background: rgba(223, 192, 143, 0.12);
+  color: #f3d7a3;
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.vf-lb-book-btn:hover {
+  background: linear-gradient(135deg, #d7b682 0%, #b38e5c 100%);
+  color: #120d09;
+  border-color: #dfc08f;
+}
+
+.vf-lb-advice-box {
+  padding: 18px 20px;
+  border-radius: 8px;
+  background: rgba(223, 192, 143, 0.08);
+  border: 1px solid rgba(223, 192, 143, 0.26);
+}
+
+.vf-lb-advice-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #dfc08f;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  margin-bottom: 6px;
+}
+
+.vf-lb-advice-box p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+/* Modal so sánh Trước / Sau */
+.vf-lb-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(8, 5, 3, 0.82);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.vf-lb-modal {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  background: #160f09;
+  border: 1px solid rgba(223, 192, 143, 0.42);
+  border-radius: 8px;
+  padding: 26px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.78);
+}
+
+.vf-lb-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(223, 192, 143, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  color: #dfc08f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.vf-lb-modal-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-right: 36px;
+}
+
+.vf-lb-modal-head h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 26px;
+  color: #ffffff;
+  margin: 0;
+}
+
+.vf-lb-modal-head span {
+  font-size: 13px;
+  font-weight: 700;
+  color: #dfc08f;
+}
+
+.vf-lb-modal-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.vf-lb-modal-col {
+  background: #0d0906;
+  border: 1px solid rgba(223, 192, 143, 0.25);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.vf-lb-modal-cap {
+  padding: 8px 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+  color: #dfc08f;
+  background: rgba(223, 192, 143, 0.08);
+}
+
+.vf-lb-modal-col img {
+  width: 100%;
+  aspect-ratio: 3 / 3.6;
+  object-fit: cover;
+  display: block;
+}
+
+.vf-lb-modal-desc {
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0 0 18px;
+  line-height: 1.6;
+}
+
+.vf-lb-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Khung qu\u00e9t 8 \u00f4: ch\u01b0a l\u1ed9 \u1ea3nh, qu\u00e9t xong m\u1edbi hi\u1ec7n d\u1ea7n */
+.vf-lb-card.is-scanning {
+  cursor: default;
+  pointer-events: none;
+}
+
+.vf-lb-scan-media {
+  background:
+    linear-gradient(rgba(223, 192, 143, 0.07) 1px, transparent 1px) 0 0 / 100% 22px,
+    linear-gradient(90deg, rgba(223, 192, 143, 0.07) 1px, transparent 1px) 0 0 / 22px 100%,
+    radial-gradient(circle at 50% 42%, #2a1d12 0%, #120c08 78%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 14px;
+}
+
+.vf-lb-scan-media::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  width: 46%;
+  aspect-ratio: 3 / 4;
+  transform: translate(-50%, -50%);
+  border: 1.5px dashed rgba(223, 192, 143, 0.4);
+  border-radius: 50%;
+}
+
+.vf-lb-skeleton {
+  display: block;
+  height: 14px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), rgba(223, 192, 143, 0.18), rgba(255, 255, 255, 0.06));
+  background-size: 200% 100%;
+  animation: vfLbShimmer 1.4s linear infinite;
+}
+
+.vf-lb-book-skeleton {
+  height: 28px;
+  border-radius: 3px;
+  background: rgba(223, 192, 143, 0.08);
+  border: 1px solid rgba(223, 192, 143, 0.14);
+}
+
+@keyframes vfLbShimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.vf-lb-card.is-revealed {
+  animation: vfLbCardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.vf-lb-card.is-revealed .vf-lb-card-img {
+  animation: vfLbImgIn 0.7s ease backwards;
+}
+
+@keyframes vfLbCardIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes vfLbImgIn {
+  from { opacity: 0; filter: blur(10px) brightness(1.5); }
+  to { opacity: 1; filter: blur(0) brightness(1); }
+}
+
+@media (max-width: 1100px) {
+  .vf-lb-board {
+    grid-template-columns: 1fr;
+  }
+  .vf-lb-left {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .vf-lb-left,
+  .vf-lb-bottom-split,
+  .vf-lb-modal-compare {
+    grid-template-columns: 1fr;
+  }
+  .vf-lb-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

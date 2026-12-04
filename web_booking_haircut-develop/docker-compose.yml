@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:17
+
+    container_name: vintage_fade_db
+
+    restart: always
+
+    environment:
+      POSTGRES_DB: vintage_fade_barber
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+
+    ports:
+      - "5434:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.12
+    container_name: vintage_fade_meilisearch
+    restart: always
+    environment:
+      MEILI_MASTER_KEY: vintage_fade_meili_master_key_2026
+      MEILI_ENV: development
+      MEILI_NO_ANALYTICS: "true"
+    ports:
+      - "7700:7700"
+    volumes:
+      - meili_data:/meili_data
+
+volumes:
+  postgres_data:
+  meili_data:

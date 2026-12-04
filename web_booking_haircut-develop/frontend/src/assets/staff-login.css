@@ -1,0 +1,379 @@
+/* Trang đăng nhập dành cho Admin / Thợ cắt tóc / Lễ tân */
+.vf-staff-login {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.88);
+  background:
+    radial-gradient(900px 520px at 12% -10%, rgba(223, 192, 143, 0.22), transparent 62%),
+    radial-gradient(760px 480px at 100% 110%, rgba(156, 114, 61, 0.28), transparent 60%),
+    linear-gradient(160deg, #1b130c 0%, #0e0a07 55%, #080605 100%);
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+}
+
+/* Hoa văn kim cương mờ + vệt sáng chạy chéo */
+.vf-staff-login::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(45deg, rgba(223, 192, 143, 0.05) 25%, transparent 25%, transparent 75%, rgba(223, 192, 143, 0.05) 75%),
+    linear-gradient(45deg, rgba(223, 192, 143, 0.05) 25%, transparent 25%, transparent 75%, rgba(223, 192, 143, 0.05) 75%);
+  background-size: 64px 64px;
+  background-position: 0 0, 32px 32px;
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, transparent 75%);
+  pointer-events: none;
+}
+.vf-staff-login::after {
+  content: "";
+  position: absolute;
+  width: 140%;
+  height: 120px;
+  left: -20%;
+  top: 38%;
+  transform: rotate(-12deg);
+  background: linear-gradient(90deg, transparent, rgba(223, 192, 143, 0.09), transparent);
+  filter: blur(18px);
+  animation: vfStaffSweep 9s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes vfStaffSweep {
+  from {
+    transform: translateY(-40px) rotate(-12deg);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateY(60px) rotate(-12deg);
+    opacity: 1;
+  }
+}
+
+.vf-staff-lang {
+  position: absolute;
+  top: 22px;
+  right: 26px;
+  z-index: 5;
+}
+.vf-staff-lang .vf-lang-switch {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.vf-staff-shell {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1040px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 50px 120px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(223, 192, 143, 0.2);
+  animation: vfStaffRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes vfStaffRise {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---------- Cột thương hiệu ---------- */
+.vf-staff-aside {
+  position: relative;
+  padding: 52px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 34px;
+  background:
+    radial-gradient(460px 280px at 0% 0%, rgba(223, 192, 143, 0.3), transparent 70%),
+    linear-gradient(165deg, rgba(48, 32, 20, 0.96), rgba(16, 11, 8, 0.98));
+}
+.vf-staff-aside::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 10%;
+  bottom: 10%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(223, 192, 143, 0.65), transparent);
+}
+.vf-staff-brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.vf-staff-crest {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 1.5px solid #dfc08f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #f1d9a6;
+  font-size: 24px;
+  box-shadow: 0 0 36px rgba(223, 192, 143, 0.3), inset 0 0 18px rgba(223, 192, 143, 0.12);
+}
+.vf-staff-brand strong {
+  display: block;
+  font-family: "Playfair Display", serif;
+  font-size: 21px;
+  letter-spacing: 0.17em;
+  color: #fff;
+}
+.vf-staff-brand span {
+  font-size: 11px;
+  letter-spacing: 0.36em;
+  color: #dfc08f;
+}
+.vf-staff-aside h2 {
+  font-family: "Playfair Display", "Be Vietnam Pro", serif;
+  font-size: 38px;
+  line-height: 1.18;
+  color: #fff;
+  margin: 0 0 14px;
+}
+.vf-staff-aside h2 em {
+  color: #dfc08f;
+  font-style: italic;
+}
+.vf-staff-aside p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.62);
+  line-height: 1.75;
+  font-size: 14.5px;
+}
+
+.vf-staff-roles {
+  display: grid;
+  gap: 12px;
+}
+.vf-staff-role {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(223, 192, 143, 0.16);
+}
+.vf-staff-role i {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(223, 192, 143, 0.14);
+  color: #f1d9a6;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+.vf-staff-role b {
+  display: block;
+  font-size: 14px;
+  color: #fff;
+  font-weight: 600;
+}
+.vf-staff-role small {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- Form ---------- */
+.vf-staff-card {
+  padding: 52px 44px;
+  background: rgba(13, 9, 6, 0.9);
+  border-top: 2px solid rgba(223, 192, 143, 0.65);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.vf-staff-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f1d9a6;
+  background: rgba(223, 192, 143, 0.12);
+  border: 1px solid rgba(223, 192, 143, 0.35);
+  margin-bottom: 18px;
+}
+.vf-staff-badge i {
+  font-size: 12px;
+}
+.vf-staff-title {
+  font-family: "Playfair Display", "Be Vietnam Pro", serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 6px;
+}
+.vf-staff-sub {
+  margin: 0 0 28px;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 14px;
+}
+.vf-staff-field {
+  margin-bottom: 18px;
+}
+.vf-staff-field label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(223, 192, 143, 0.92);
+}
+.vf-staff-input {
+  position: relative;
+}
+.vf-staff-input > i.lead {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(223, 192, 143, 0.75);
+  font-size: 15px;
+  line-height: 1;
+  pointer-events: none;
+}
+.vf-staff-input input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px 0 46px;
+  border-radius: 14px;
+  border: 1px solid rgba(223, 192, 143, 0.28);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.vf-staff-input input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+.vf-staff-input input:hover {
+  border-color: rgba(223, 192, 143, 0.55);
+}
+.vf-staff-input input:focus {
+  border-color: #dfc08f;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 4px rgba(223, 192, 143, 0.16);
+}
+.vf-staff-input input:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  -webkit-box-shadow: 0 0 0 1000px #20160e inset;
+  caret-color: #fff;
+}
+.vf-staff-input.has-error input {
+  border-color: #ff8a7a;
+  box-shadow: 0 0 0 4px rgba(255, 138, 122, 0.14);
+}
+.vf-staff-input .toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border: none;
+  background: transparent;
+  color: rgba(223, 192, 143, 0.75);
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.vf-staff-input .toggle:hover {
+  background: rgba(223, 192, 143, 0.14);
+  color: #fff;
+}
+.vf-staff-error {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: #ff9c8f;
+}
+.vf-staff-submit {
+  width: 100%;
+  height: 54px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1b1208;
+  background: linear-gradient(135deg, #f1d9a6 0%, #dfc08f 40%, #b98a47 100%);
+  box-shadow: 0 20px 40px -16px rgba(223, 192, 143, 0.85);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.vf-staff-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+.vf-staff-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.vf-staff-back {
+  margin: 26px 0 0;
+  text-align: center;
+  font-size: 13.5px;
+}
+.vf-staff-back a {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.vf-staff-back a:hover {
+  color: #dfc08f;
+}
+
+@media (max-width: 880px) {
+  .vf-staff-shell {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 480px;
+  }
+  .vf-staff-aside {
+    display: none;
+  }
+  .vf-staff-card {
+    padding: 38px 26px;
+    border-radius: 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vf-staff-login::after,
+  .vf-staff-shell {
+    animation: none !important;
+  }
+}

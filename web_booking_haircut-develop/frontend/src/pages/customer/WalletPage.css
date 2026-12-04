@@ -1,0 +1,59 @@
+.wallet-page-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 120px 24px 60px 24px;
+}
+
+.wallet-balance-card {
+  background: linear-gradient(135deg, #1890ff 0%, #0050b3 100%);
+  border-radius: 12px;
+  color: white;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 12px rgba(24, 144, 255, 0.2);
+}
+
+.wallet-balance-card .ant-statistic-title {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.wallet-balance-card .ant-statistic-content {
+  color: white !important;
+}
+
+.withdraw-btn {
+  background: white;
+  color: #1890ff;
+  border: none;
+  font-weight: 600;
+}
+
+.withdraw-btn:hover {
+  background: #f0f2f5 !important;
+  color: #0050b3 !important;
+}
+
+.withdraw-btn:disabled {
+  background: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.wallet-history-card {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.transaction-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+@media (max-width: 768px) {
+  .wallet-page-container {
+    padding: 16px;
+  }
+}

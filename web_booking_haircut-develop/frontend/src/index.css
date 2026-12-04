@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+.ant-message {
+  z-index: 9999999 !important;
+}
+
+.ant-notification {
+  z-index: 9999999 !important;
+}
+
+/* Admin CSS nằm trong public/, Vite tự phục vụ nguyên thư mục.
+   Import ở đây qua JS (vd. trong AdminLayout) thay vì @import trong CSS
+   để tránh PostCSS không resolve được "./public/..." từ src/index.css. */
+
+@keyframes shake-animation {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(15deg); }
+  50% { transform: rotate(0deg); }
+  75% { transform: rotate(-15deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.animate-shake {
+  animation: shake-animation 0.4s ease-in-out infinite;
+  display: inline-block;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  border: none;
+  min-height: auto;
+  display: block;
+  overflow-x: clip;
+}
+
+/* Force navbar-collapse always visible (template dùng BS collapse nhưng React không trigger) */
+.navbar-collapse {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+/* Khắc phục lỗi mất viền Input của Ant Design do Tailwind/Bootstrap reset */
+input.ant-input {
+  border: 1px solid #d9d9d9 !important;
+}
+input.ant-input:hover {
+  border-color: #4096ff !important;
+}
+input.ant-input:focus,
+input.ant-input-focused {
+  border-color: #1677ff !important;
+  box-shadow: 0 0 0 2px rgba(5, 145, 255, 0.1) !important;
+  outline: 0 !important;
+}
+.ant-form-item-has-error input.ant-input,
+input.ant-input-status-error {
+  border-color: #ff4d4f !important;
+}
+.ant-form-item-has-error input.ant-input:focus,
+input.ant-input-status-error:focus,
+input.ant-input-status-error.ant-input-focused {
+  border-color: #ff4d4f !important;
+  box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2) !important;
+}
+
+/* Fix lỗi viền đôi khi Input có prefix/suffix (affix-wrapper) */
+.ant-input-affix-wrapper {
+  display: flex !important;
+  align-items: center !important;
+}
+.ant-input-affix-wrapper input.ant-input {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+.ant-input-affix-wrapper input.ant-input:focus {
+  box-shadow: none !important;
+}
+
+/* ================= CẤU HÌNH IN HÓA ĐƠN ================= */
+@media print {
+  .hide-on-print {
+    display: none !important;
+  }
+  
+  /* Ẩn Sidebar, Header và Footer của giao diện AdminLayout */
+  .left-sidebar, 
+  .app-header,
+  .page-footer,
+  aside,
+  .ant-layout-sider,
+  .ant-layout-header,
+  .ant-menu,
+  .ant-btn,
+  .ant-modal-mask,
+  .ant-modal-wrap,
+  .ant-select-dropdown,
+  .ant-picker-dropdown {
+    display: none !important;
+  }
+
+  /* Bỏ giới hạn layout chính để bảng bung full tờ giấy */
+  #root, 
+  .ant-layout,
+  .ant-layout-content,
+  .page-wrapper,
+  .body-wrapper,
+  .container-fluid {
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    width: 100% !important;
+    min-height: auto !important;
+    position: static !important;
+  }
+}
+
+/* Đồng bộ toàn bộ nội dung sang font không chân Inter cho khu vực Quản trị */
+.page-wrapper,
+.barber-layout-wrapper,
+.page-wrapper .ant-layout,
+.barber-layout-wrapper .ant-layout,
+.page-wrapper .ant-layout-content,
+.barber-layout-wrapper .ant-layout-content,
+.page-wrapper .ant-table,
+.barber-layout-wrapper .ant-table,
+.page-wrapper .ant-btn,
+.barber-layout-wrapper .ant-btn,
+.page-wrapper .ant-input,
+.barber-layout-wrapper .ant-input,
+.page-wrapper .ant-select,
+.barber-layout-wrapper .ant-select,
+.page-wrapper .ant-tag,
+.barber-layout-wrapper .ant-tag,
+.page-wrapper .ant-tooltip,
+.barber-layout-wrapper .ant-tooltip,
+.page-wrapper .ant-modal,
+.barber-layout-wrapper .ant-modal {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+/* Đồng bộ toàn bộ tiêu đề sang font không chân Be Vietnam Pro (CHỈ trong Quản trị) */
+.page-wrapper h1, .barber-layout-wrapper h1,
+.page-wrapper h2, .barber-layout-wrapper h2,
+.page-wrapper h3, .barber-layout-wrapper h3,
+.page-wrapper h4, .barber-layout-wrapper h4,
+.page-wrapper h5, .barber-layout-wrapper h5,
+.page-wrapper h6, .barber-layout-wrapper h6,
+.page-wrapper .ant-typography h1, .barber-layout-wrapper .ant-typography h1,
+.page-wrapper .ant-typography h2, .barber-layout-wrapper .ant-typography h2,
+.page-wrapper .ant-typography h3, .barber-layout-wrapper .ant-typography h3,
+.page-wrapper .ant-typography h4, .barber-layout-wrapper .ant-typography h4,
+.page-wrapper .ant-typography h5, .barber-layout-wrapper .ant-typography h5,
+.page-wrapper .ant-typography h6, .barber-layout-wrapper .ant-typography h6,
+.page-wrapper .card-title, .barber-layout-wrapper .card-title,
+.page-wrapper .modal-title, .barber-layout-wrapper .modal-title,
+.page-wrapper .ant-modal-title, .barber-layout-wrapper .ant-modal-title,
+.page-wrapper .page-title, .barber-layout-wrapper .page-title,
+.page-wrapper th.ant-table-cell, .barber-layout-wrapper th.ant-table-cell {
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+/* Đồng bộ kích thước font-size cho các Heading thống nhất (CHỈ trong Quản trị) */
+.page-wrapper h1, .barber-layout-wrapper h1, .page-wrapper .ant-typography h1, .barber-layout-wrapper .ant-typography h1 { font-size: 28px !important; font-weight: 700 !important; line-height: 1.3 !important; }
+.page-wrapper h2, .barber-layout-wrapper h2, .page-wrapper .ant-typography h2, .barber-layout-wrapper .ant-typography h2 { font-size: 24px !important; font-weight: 700 !important; line-height: 1.35 !important; }
+.page-wrapper h3, .barber-layout-wrapper h3, .page-wrapper .ant-typography h3, .barber-layout-wrapper .ant-typography h3 { font-size: 20px !important; font-weight: 600 !important; line-height: 1.4 !important; }
+.page-wrapper h4, .barber-layout-wrapper h4, .page-wrapper .ant-typography h4, .barber-layout-wrapper .ant-typography h4 { font-size: 18px !important; font-weight: 600 !important; line-height: 1.45 !important; }
+.page-wrapper h5, .barber-layout-wrapper h5, .page-wrapper .ant-typography h5, .barber-layout-wrapper .ant-typography h5 { font-size: 16px !important; font-weight: 600 !important; line-height: 1.5 !important; }
+.page-wrapper h6, .barber-layout-wrapper h6, .page-wrapper .ant-typography h6, .barber-layout-wrapper .ant-typography h6 { font-size: 14px !important; font-weight: 600 !important; line-height: 1.5 !important; }
+
+/* Ant Design Modal/Drawer render qua Portal ngoài .page-wrapper -> ép dùng font không chân chuẩn */
+.ant-modal,
+.ant-drawer {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+.ant-modal h1,
+.ant-modal h2,
+.ant-modal h3,
+.ant-modal h4,
+.ant-modal .ant-modal-title,
+.ant-drawer h1,
+.ant-drawer h2,
+.ant-drawer h3,
+.ant-drawer h4,
+.ant-drawer .ant-drawer-title {
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
